@@ -1,8 +1,9 @@
 from fastapi import APIRouter, Depends, HTTPException
+from pydantic import BaseModel
 from sqlalchemy.orm import Session
 from app.database.session import get_db
 from app.models.user import User
-from app.models.interview import InterviewSession, InterviewQuestion
+from app.models.interview import InterviewSession
 from app.schemas.interview import (
     InterviewCreate, 
     InterviewSessionResponse, 
@@ -13,8 +14,12 @@ from app.schemas.interview import (
 )
 from app.api.auth import get_current_user
 from app.services.interview_service import interview_service
+from app.services.star_evaluator import star_evaluator_service
 
 router = APIRouter(prefix="/interview", tags=["Interview Sessions"])
+
+class STARAnalysisRequest(BaseModel):
+    user_answer: str
 
 @router.post("/create", response_model=InterviewSessionResponse)
 def create_session(
@@ -80,3 +85,11 @@ def generate_followup(
     if not followup_question:
         raise HTTPException(status_code=400, detail="Could not generate follow-up question.")
     return followup_question
+
+@router.post("/star-analysis")
+def analyze_star_response(
+    payload: STARAnalysisRequest,
+    current_user: User = Depends(get_current_user)
+):
+    """Analyzes candidate response against Situation, Task, Action, and Result pillars."""
+    return star_evaluator_service.evaluate_star_framework(payload.user_answer)

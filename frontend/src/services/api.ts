@@ -88,6 +88,10 @@ export const interviewApi = {
     const res = await api.post('/interview/generate-followup', data);
     return res.data;
   },
+  starAnalysis: async (user_answer: string) => {
+    const res = await api.post('/interview/star-analysis', { user_answer });
+    return res.data;
+  },
 };
 
 export const feedbackApi = {

@@ -1,0 +1,1 @@
+Experienced Python developer with FastAPI, React, PostgreSQL, JWT authentication and Docker experience.

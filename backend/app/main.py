@@ -7,18 +7,16 @@ from app.database.session import engine
 from app.database.base import Base
 import app.models # Register all models
 
-# Create database tables
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
-    description="Full-stack AI Smart Mock Interview Platform Backend APIs with LLMs, Function Calling, and Prompt Engineering.",
-    version="2.0.0",
+    description="Full-stack AI Smart Mock Interview Platform Backend APIs with LLMs, Function Calling, Code Analysis, and Prompt Engineering.",
+    version="2.1.0",
     docs_url="/docs",
     redoc_url="/redoc"
 )
 
-# CORS Middleware setup
 origins = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
@@ -35,12 +33,10 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Mount Uploads directory
 os.makedirs(settings.UPLOAD_DIR, exist_ok=True)
 app.mount("/uploads", StaticFiles(directory=settings.UPLOAD_DIR), name="uploads")
 
-# Include Routers
-from app.api import auth, resume, interview, feedback, dashboard, llm
+from app.api import auth, resume, interview, feedback, dashboard, llm, code
 
 app.include_router(auth.router, prefix=settings.API_V1_STR)
 app.include_router(resume.router, prefix=settings.API_V1_STR)
@@ -48,14 +44,15 @@ app.include_router(interview.router, prefix=settings.API_V1_STR)
 app.include_router(feedback.router, prefix=settings.API_V1_STR)
 app.include_router(dashboard.router, prefix=settings.API_V1_STR)
 app.include_router(llm.router, prefix=settings.API_V1_STR)
+app.include_router(code.router, prefix=settings.API_V1_STR)
 
 @app.get("/")
 def root():
     return {
-        "message": "Welcome to AI Smart Mock Interview Platform API v2.0",
+        "message": "Welcome to AI Smart Mock Interview Platform API v2.1",
         "docs": "/docs",
-        "version": "2.0.0",
-        "features": ["LLMs", "Function Calling", "Prompt Engineering", "Multi-turn Interviews"],
+        "version": "2.1.0",
+        "features": ["LLMs", "Function Calling", "Prompt Engineering", "Multi-turn Interviews", "Live Code Analysis"],
         "status": "operational"
     }
 

@@ -111,4 +111,11 @@ export const llmApi = {
   },
 };
 
+export const codeApi = {
+  analyzeCode: async (code: string, language: string = "python") => {
+    const res = await api.post('/code/analyze', { code, language });
+    return res.data;
+  },
+};
+
 export default api;

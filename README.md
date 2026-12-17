@@ -1,6 +1,6 @@
 # 🤖 AI Smart Mock Interview Platform
 
-> **A State-of-the-Art, Full-Stack AI Technical Interview System powered by LLMs, Structured Function Calling, Prompt Engineering Pipelines, FastAPI Service Layer, and a Glassmorphism React + TypeScript Dashboard (MockIF-Inspired).**
+> **A full-stack AI interview preparation prototype with Gemini-based question generation, structured answer evaluation, contextual follow-ups, and a FastAPI + React application.**
 
 ---
 
@@ -67,10 +67,31 @@ sequenceDiagram
 
 ---
 
-## 💼 Resume Bullet Points (Add to Portfolio / CV)
+## AI engineering implementation
+
+| Capability | Code |
+|---|---|
+| LLM question generation, structured evaluation and follow-ups | [LLM service](backend/app/services/llm_service.py) |
+| Gemini integration | [Gemini service](backend/app/services/gemini_service.py) |
+| Resume parsing | [Resume parser](backend/app/services/resume_parser.py) |
+| Interview session orchestration | [Interview engine](backend/app/services/interview_engine.py) |
+| Answer and STAR evaluation | [STAR evaluator](backend/app/services/star_evaluator.py) |
+| API integration smoke test | [test_backend.py](test_backend.py) |
+
+The LLM service includes rule-based fallbacks; a response generated in fallback mode is not evidence of live Gemini performance. The system is a coaching prototype, not a validated hiring assessment. Use fictional or anonymized resumes for demos. Do not commit uploaded resumes or secrets.
+
+### Evaluation roadmap
+- Compare the LLM rubric against independently human-scored answers (agreement and per-dimension error).
+- Validate structured response schemas and exercise malformed/empty LLM responses.
+- Measure question generation and feedback latency separately for live and fallback modes.
+- Check robustness across answer length and difficulty; use a held-out test set.
+
+These are recommended validation steps, not reported benchmarks.
+
+## 💼 Project highlights
 
 **AI Smart Mock Interview Platform** *(Full Stack AI Personal Project)*
-- Built an enterprise-grade AI technical interview platform using **FastAPI**, **React (TypeScript)**, and **PostgreSQL/SQLAlchemy**.
+- Built an AI technical interview prototype using **FastAPI**, **React (TypeScript)**, and **PostgreSQL/SQLAlchemy**.
 - Engineered an **LLM Gateway with Function Calling (Tools API)** and custom **Prompt Engineering pipelines** to generate role-specific questions and perform multi-dimensional answer evaluation (STAR framework, Code Complexity, Clarity).
 - Implemented **Multi-Turn Dynamic Follow-up Probing** that analyzes candidate responses in real-time and triggers contextual follow-up technical questions.
 - Designed a **PDF Resume Skill Parser** extracting technical competencies, match scores, and recommended career paths.
